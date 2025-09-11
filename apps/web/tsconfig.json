@@ -1,0 +1,7 @@
+{
+  "extends": "../../packages/config/tsconfig.base.json",
+  "include": ["app", "next-env.d.ts"],
+  "compilerOptions": {
+    "types": ["next", "next/types/global", "next/image-types/global"]
+  }
+}

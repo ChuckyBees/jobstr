@@ -1,0 +1,27 @@
+{
+  "name": "oneclick-apply",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "build": "echo build",
+    "dev": "echo dev",
+    "lint": "echo lint ok",
+    "test": "echo 'No tests yet'",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.7.2",
+    "@typescript-eslint/parser": "^6.7.2",
+    "eslint": "^8.56.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^13.2.3",
+    "playwright": "^1.40.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,css,md}": [
+      "prettier --write"
+    ]
+  }
+}

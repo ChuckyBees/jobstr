@@ -1,0 +1,10 @@
+{
+  "name": "@oneclick-apply/config",
+  "private": true,
+  "version": "0.0.1",
+  "exports": {
+    "./tsconfig": "./tsconfig.base.json",
+    "./eslint": "./eslint.cjs",
+    "./tailwind": "./tailwind.config.js"
+  }
+}
