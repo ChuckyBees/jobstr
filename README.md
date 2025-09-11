@@ -31,3 +31,5 @@ pnpm dev
 - `packages/*` – shared code and configuration
 - `tests` – Playwright end‑to‑end tests
 - `adapters` – per-board autofill adapters
+
+Happy hacking!

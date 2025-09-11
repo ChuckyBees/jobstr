@@ -3,6 +3,8 @@ import rateLimit from "@fastify/rate-limit";
 import swagger from "@fastify/swagger";
 import { z } from "zod";
 
+const classifyJobSchema = z.object({ text: z.string() });
+
 export function buildServer() {
   const server = Fastify({ logger: true });
 
@@ -11,19 +13,18 @@ export function buildServer() {
 
   server.get("/health", async () => ({ ok: true }));
 
-  const classifyJobSchema = z.object({ text: z.string() });
   server.post("/classify-job", async (req, reply) => {
-    const result = classifyJobSchema.safeParse(req.body);
-    if (!result.success) {
-      reply.code(400);
-      return { error: result.error.flatten() };
+    const parsed = classifyJobSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.code(400).send({ error: parsed.error.flatten() });
     }
-    const data = result.data;
+
+    const { text } = parsed.data;
     return {
       isJob: false,
       jobJSON: null,
       confidence: 0,
-      received: data.text.length,
+      received: text.length,
     };
   });
 
